@@ -28,6 +28,10 @@ authors:
   - family-names: Owen
     given-names: Matthew
     affiliation: "Chardust Ltd"
+  - family-names: Ramírez-Mejía
+    given-names: Diana
+    orcid: "https://orcid.org/0000-0003-2769-2206"
+    affiliation: "Instituto de Geografía, Universidad Nacional Autónoma de México"
   - family-names: Ghilardi
     given-names: Adrian
     orcid: "https://orcid.org/0000-0002-7286-0670"
