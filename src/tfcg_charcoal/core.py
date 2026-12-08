@@ -1,5 +1,6 @@
 """Annual spatial biomass, harvest and charcoal simulation in Python."""
 from dataclasses import dataclass
+from numbers import Real
 import numpy as np
 
 @dataclass(frozen=True)
@@ -19,6 +20,18 @@ class Parameters:
     rotation_years: int = 24
     rotations: int = 3
     realizations: int = 1000
+    twig_leaf_fraction: float = 0.0  # Historical configurations used all harvested AGB.
+
+    def __post_init__(self):
+        fraction = self.twig_leaf_fraction
+        if isinstance(fraction, bool) or not isinstance(fraction, Real) or not 0 <= fraction <= 1:
+            raise ValueError('twig_leaf_fraction must be a number between 0 and 1 inclusive.')
+
+
+def partition_harvest(harvest_mg, twig_leaf_fraction):
+    """Split gross air-dried AGB removed into kiln wood and excluded twigs and leaves (Mg)."""
+    residue_mg = harvest_mg * twig_leaf_fraction
+    return harvest_mg - residue_mg, residue_mg
 
 def annual_growth(stock, k_cell, q):
     """One-year logistic state update; zero and above-K stock remain unchanged."""
@@ -64,7 +77,7 @@ def parameter_draws(p, seed):
             'yield_pct':bounded_normal(rngs[2],p.yield_mean_pct,p.yield_sd_pct,(n,ny),0,100)}
 
 def simulate(initial, reporting_mask, scheduled_year, eligible, p, draws, capture=None, compact=True, cell_area_ha=.0625):
-    """Return post-harvest/post-growth stock, wood harvest and charcoal by year."""
+    """Return post-growth stock, gross AGB removed, and potential charcoal by year (Mg)."""
     if np.asarray(initial).ndim!=1:raise ValueError('Supply flat reserve-cell vectors.')
     if not 0<=p.retained_pct<=100 or p.min_biomass_mg_ha<0:raise ValueError('Invalid harvest rule.')
     if not np.isfinite(cell_area_ha) or cell_area_ha <= 0:raise ValueError('Cell area must be positive.')
@@ -93,7 +106,10 @@ def simulate(initial, reporting_mask, scheduled_year, eligible, p, draws, captur
             h=np.where(harvestable,b-b*p.retained_pct/100,0).astype(np.float32)
             post=np.where(harvestable,b*p.retained_pct/100,b).astype(np.float32)
             stock=annual_growth(post,k,q)
-            totals[j,t]=[np.nansum(stock[reporting_mask],dtype=np.float64),np.sum(h,dtype=np.float64),np.sum(h,dtype=np.float64)*draws['yield_pct'][j,t]/100]
+            totals[j,t,0] = np.nansum(stock[reporting_mask],dtype=np.float64)
+            totals[j,t,1] = np.sum(h,dtype=np.float64)
             diagnostics[j,t]=[np.count_nonzero(~np.isfinite(stock[reporting_mask])),np.count_nonzero(stock[reporting_mask]<0),np.nansum((stock-post)[reporting_mask],dtype=np.float64)]
             if capture is not None:capture(j,t,stock,post,h)
+    kiln_feedstock_mg, _ = partition_harvest(totals[:,:,1], p.twig_leaf_fraction)
+    totals[:,:,2] = kiln_feedstock_mg * draws['yield_pct'] / 100
     return totals,diagnostics

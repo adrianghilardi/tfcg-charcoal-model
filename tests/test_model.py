@@ -1,5 +1,9 @@
 from dataclasses import replace
 from pathlib import Path
+import csv
+import json
+import subprocess
+import sys
 import numpy as np
 import pytest
 from tfcg_charcoal.core import Parameters,annual_growth,parameter_draws,simulate
@@ -98,3 +102,52 @@ def test_growth_uses_supplied_cell_area():
     small,_=simulate(*args,cell_area_ha=.0625)
     large,_=simulate(*args,cell_area_ha=.1)
     assert small[0,0,0]!=large[0,0,0]
+
+
+@pytest.mark.parametrize('fraction', [-0.01, 1.01, np.nan, np.inf, True, None, '0.25'])
+def test_invalid_twig_leaf_fraction_is_rejected(fraction):
+    with pytest.raises(ValueError, match='twig_leaf_fraction'):
+        Parameters(twig_leaf_fraction=fraction)
+
+
+def test_twig_leaf_exclusion_applies_to_kiln_input_after_retention():
+    baseline = Parameters(realizations=1, rotations=1, rotation_years=2, retained_pct=20,
+                          yield_mean_pct=20, yield_sd_pct=0)
+    inputs = (np.array([10.0], dtype=np.float32), np.array([True]),
+              np.array([2015]), np.array([True]))
+    draws = parameter_draws(baseline, 7)
+    baseline_totals, baseline_diagnostics = simulate(*inputs, baseline, draws)
+    np.testing.assert_array_equal(baseline_totals[0,:,1], [8, 0])
+    np.testing.assert_allclose(baseline_totals[0,:,2], [1.6, 0])
+    for fraction, expected_charcoal in [(0.25, 1.2), (1.0, 0.0)]:
+        p = replace(baseline, twig_leaf_fraction=fraction)
+        totals, diagnostics = simulate(*inputs, p, draws)
+        np.testing.assert_array_equal(totals[:,:,:2], baseline_totals[:,:,:2])
+        np.testing.assert_array_equal(diagnostics, baseline_diagnostics)
+        np.testing.assert_allclose(totals[0,:,2], [expected_charcoal, 0])
+
+
+def test_cli_exports_kiln_feedstock_and_excluded_mass(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    config_path = tmp_path / 'case.json'
+    config_path.write_text(json.dumps([{'experiment': 'partition', 'rotations': 1,
+                                        'rotation_years': 2, 'twig_leaf_fraction': 0.25}]))
+    out = tmp_path / 'results'
+    out.mkdir()
+    (out / 'desktop.ini').write_text('[.ShellClassInfo]')
+    subprocess.run([sys.executable, str(root / 'scripts/run_experiments.py'), '--output', str(out),
+                    '--config', str(config_path), '--realizations', '1'], check=True)
+    manifest = json.loads((out / 'manifest.json').read_text(encoding='utf8'))
+    assert set(manifest['outputs']) == {'landscape.json', 'rotation_summary.csv', 'annual_results.csv',
+                                        'partition/configuration.json', 'partition/results.npz'}
+    with (out / 'annual_results.csv').open(encoding='utf8', newline='') as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 2
+    assert any(float(row['harvest_mg']) > 0 for row in rows)
+    for row in rows:
+        removed = float(row['harvest_mg'])
+        feedstock = float(row['kiln_feedstock_mg'])
+        residue = float(row['twig_leaf_residue_mg'])
+        assert residue == pytest.approx(removed * 0.25)
+        assert feedstock + residue == pytest.approx(removed)
+        assert float(row['charcoal_mg']) == pytest.approx(feedstock * float(row['yield_pct']) / 100)

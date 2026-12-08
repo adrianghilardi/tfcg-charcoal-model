@@ -1,21 +1,53 @@
 {
   "title": "Ulaya Mbuyuni charcoal planning model reproducibility package",
   "upload_type": "software",
-  "description": "Version 0.3.0 provides a free Python spatial simulation of standing woodland biomass, annual wood harvest and potential charcoal supply at Ulaya Mbuyuni, Tanzania. The archive contains five analytical rasters, three documented scenarios, 1,000 Monte Carlo realizations per scenario for 2015–2086, complete numerical outputs, tests and figure scripts. Results are conditional scenarios. Computational reproduction begins with the supplied analytical rasters; upstream map reconstruction and independent ecological validation are outside this release.",
+  "description": "Python spatial simulation of standing woodland biomass, gross harvested aboveground biomass (AGB), kiln feedstock and potential charcoal at Ulaya Mbuyuni, Tanzania. Each of three scenarios has 1,000 Monte Carlo realizations over 2015–2086. All use a fixed 12.4% twig-and-leaf exclusion after retention, derived from Table 5 of Chidumayo (1991, doi:10.1016/0960-8524(91)90110-6). The model applies fractional charcoal yield to the remaining 87.6% of air-dried harvested AGB. The oven-dry component share is transferred to air-dried mass assuming similar residual moisture across components. The release contains five analytical rasters, scenario configurations, source, tests, full annual outputs, summary tables and figures. The results are conditional planning scenarios.",
   "creators": [
-    {"name": "Caballero, José Luis"},
-    {"name": "Mwampamba, Tuyeni"},
-    {"name": "Meshack, Charles"},
-    {"name": "Herzog, Sylvia"},
-    {"name": "Morgan-Brown, Theron"},
-    {"name": "Arbogast, Matokeo"},
-    {"name": "Ghilardi, Adrian"}
+    {
+      "name": "Caballero, José Luis",
+      "orcid": "0000-0001-5332-4234"
+    },
+    {
+      "name": "Mwampamba, Tuyeni H.",
+      "affiliation": "The Nature Conservancy",
+      "orcid": "0000-0003-4635-5774"
+    },
+    {
+      "name": "Doggart, Nike",
+      "affiliation": "University of Leeds",
+      "orcid": "0000-0003-3367-5437"
+    },
+    {
+      "name": "Meshack, Charles",
+      "affiliation": "Tanzania Forest Conservation Group",
+      "orcid": "0000-0002-8587-1301"
+    },
+    {
+      "name": "Owen, Matthew",
+      "affiliation": "Chardust Ltd"
+    },
+    {
+      "name": "Ghilardi, Adrian",
+      "affiliation": "Universidad Nacional Autonoma de Mexico - Campus Morelia",
+      "orcid": "0000-0002-7286-0670"
+    }
   ],
-  "keywords": ["charcoal", "miombo", "Tanzania", "spatial simulation", "Monte Carlo", "reproducible research"],
+  "keywords": [
+    "charcoal",
+    "miombo",
+    "Tanzania",
+    "spatial simulation",
+    "Monte Carlo",
+    "reproducible research"
+  ],
   "license": "cc-by-4.0",
-  "version": "0.3.0",
-  "publication_date": "2026-09-19",
+  "version": "0.4.0",
+  "publication_date": "2026-12-08",
   "related_identifiers": [
-    {"identifier": "https://github.com/adrianghilardi/tfcg-charcoal-model", "relation": "isSupplementTo", "scheme": "url"}
+    {
+      "identifier": "https://github.com/adrianghilardi/tfcg-charcoal-model/tree/v0.4.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
   ]
 }

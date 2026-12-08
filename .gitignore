@@ -11,3 +11,4 @@ release/
 .env
 *.log
 Thumbs.db
+desktop.ini

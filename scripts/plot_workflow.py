@@ -32,7 +32,7 @@ def make_figure(output: Path) -> None:
         )
         draw.text((x0 + 33, y0 + 23), title, font=font(48, True), fill=NAVY)
         for index, line in enumerate(lines):
-            draw.text((x0 + 33, y0 + 91 + 52 * index), line, font=font(39), fill=GREY)
+            draw.text((x0 + 33, y0 + 91 + 48 * index), line, font=font(39), fill=GREY)
 
     def arrow(x, y0, y1):
         draw.line([(x, y0), (x, y1)], fill=TEAL, width=11)
@@ -50,7 +50,7 @@ def make_figure(output: Path) -> None:
     )
     box(
         1160, 140, 2140, 390, "Scenarios and sampling",
-        ["Buffer, slope, threshold, retention", "K and q per run; kiln yield per year"],
+        ["Buffer, slope, threshold and retention", "Fixed twig and leaf mass fraction", "K and q per run, kiln yield per year"],
     )
     arrow(550, 395, 465)
     arrow(1650, 395, 465)
@@ -63,15 +63,16 @@ def make_figure(output: Path) -> None:
     box(
         60, 770, 2140, 1030, "Annual update for each realization",
         [
-            "Scheduled and eligible cells  →  harvest wood and retain biomass",
-            "Apply one-year biomass recovery; convert harvested wood to potential charcoal",
+            "Harvest eligible cells and apply one year of growth to the retained stock",
+            "Subtract twigs and leaves from gross harvested biomass to obtain kiln feedstock",
+            "Multiply kiln feedstock mass by the annual charcoal yield",
         ],
     )
     arrow(1100, 1035, 1105)
     box(
         60, 1120, 2140, 1390, "Export and summarize",
         [
-            "Annual standing biomass, wood harvest and charcoal by realization",
+            "Annual standing biomass, gross harvest, kiln feedstock, residues and charcoal",
             "Parameter draws, diagnostics, rotation means and uncertainty ranges",
         ],
         fill="#F4F7F8",
@@ -85,7 +86,7 @@ def make_figure(output: Path) -> None:
 
     path = output / "figure_workflow.png"
     canvas.save(path, optimize=True)
-    canvas.save(path.with_suffix(".pdf"), "PDF", resolution=300)
+    canvas.save(path.with_suffix(".pdf"), "PDF", resolution=300, creationDate=None, modDate=None)
     print(path)
 
 

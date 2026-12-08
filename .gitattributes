@@ -2,5 +2,6 @@
 *.md text eol=lf
 *.yml text eol=lf
 *.toml text eol=lf
+/config/main_1000.json text eol=lf
 model/*.egoml -text
 *.zip binary

@@ -1,0 +1,18 @@
+{
+  "release": "v0.4.0",
+  "doi": "10.5281/zenodo.24986666",
+  "reference_environment": "CPython 3.12.4 on Windows with requirements-lock.txt",
+  "seed": 20260917,
+  "realizations_per_scenario": 1000,
+  "sha256": {
+    "annual_results.csv": "65b5b6a77243f067a1e3ea7bc85c6e1da5838e18d608e06324525d56a1d11826",
+    "conservative/configuration.json": "7969ccbcf09a14b0bffcfd88616f798df5d316eed5e65ba09e31cecfdc47ceac",
+    "conservative/results.npz": "877c7c78fe8a579a1c1e81055474c10998a51dedd1a7bb377ee8cc77cb698278",
+    "intensive/configuration.json": "fdd51e887bd3e65725e4f6009ec19772dc518898223d22b66010b84becb311ff",
+    "intensive/results.npz": "7cdc90e3894fa85cfca4075f50120a7cc1a2e577ece56129fcba4f26d6f8569e",
+    "landscape.json": "c143ed9d59712ea227cc9d81f482211ebe464580031336430842e669007b6d7e",
+    "reference/configuration.json": "aa04a4c7c002e7c11bb6697c89a3e4d6e93841307bc84615f7d243fb69539743",
+    "reference/results.npz": "6f92dc5fab17295464def6ac003c6476e6495e315184a7d528fcac6bec1d5698",
+    "rotation_summary.csv": "d969e62bae850bc6d25c28cf755b35bac72b1b4b01f670f97d61077d6a577672"
+  }
+}

@@ -34,7 +34,7 @@ def main():
             ax.fill_between(years,lo,hi,color=col,alpha=.10,linewidth=0)
             ax.plot(years,vals[:,:,q].mean(axis=0),color=col,ls=ls,lw=1.5,label=s.title())
     for i,ax in enumerate(axs):
-        ax.set_title(['(a) Standing biomass after growth','(b) Annual wood harvest','(c) Potential charcoal production'][i],loc='left',fontsize=10)
+        ax.set_title(['(a) Standing biomass after growth','(b) Annual gross AGB harvest','(c) Potential charcoal production'][i],loc='left',fontsize=10)
         ax.set_ylabel(['Mg','Mg yr$^{-1}$','Mg yr$^{-1}$'][i]);ax.set_ylim(bottom=0)
         for r in range(1,rotations):ax.axvline(start_year+r*rotation_years-.5,color='#aaaaaa',ls='--',lw=.7)
         ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',color='#e3e3e3',lw=.5)

@@ -1,4 +1,4 @@
-"""Check a complete v0.3.0 run against the archived reference hashes."""
+"""Check the files from a complete run against the selected release's reference hashes."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ def main() -> None:
     parser.add_argument(
         "--expected",
         type=Path,
-        default=Path("config/expected_results_v0.3.0.json"),
+        default=Path(__file__).resolve().parents[1] / "config/expected_results_v0.4.0.json",
     )
     args = parser.parse_args()
     expected = json.loads(args.expected.read_text(encoding="utf-8"))
