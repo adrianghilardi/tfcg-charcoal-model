@@ -2,7 +2,7 @@
 
 This free Python model estimates standing woodland biomass, annual gross aboveground biomass (AGB) harvest and potential charcoal production under mapped community-forest harvesting rules. The Ulaya Mbuyuni case study uses five aligned analytical rasters and compares reference, conservative and intensive scenarios. Each scenario has 1,000 realizations over three 24-year rotations (2015–2086). These are conditional simulations, not measured production or an operational forecast.
 
-Release **v0.4.0** is archived at [Zenodo](https://doi.org/10.5281/zenodo.24986666). The archive contains the tagged source, five analytical rasters, complete 1,000-realization outputs, regenerated figures and SHA-256 checksums. The corresponding source tag is [v0.4.0 on GitHub](https://github.com/adrianghilardi/tfcg-charcoal-model/releases/tag/v0.4.0). The version-independent Zenodo concept DOI is [10.5281/zenodo.22822182](https://doi.org/10.5281/zenodo.22822182).
+Release **v0.4.0** is archived at [Zenodo](https://doi.org/10.5281/zenodo.24986666). The archive contains the tagged source, five analytical rasters, complete 1,000-realization outputs, regenerated figures and SHA-256 checksums. The corresponding source tag is [v0.4.0 on GitHub](https://github.com/adrianghilardi/tfcg-charcoal-model/releases/tag/v0.4.0).
 
 ## Run locally
 
@@ -44,3 +44,4 @@ The current rasters define 4,214 reporting cells, approximately 263 ha. Input ac
 ## Citation and licences
 
 Cite the exact archived version using [CITATION.cff](CITATION.cff) or Zenodo DOI [10.5281/zenodo.24986666](https://doi.org/10.5281/zenodo.24986666). Code is licensed under MIT. The supplied case-study rasters, numerical outputs and figures are licensed under CC BY 4.0; see [data/LICENSE.md](data/LICENSE.md) for scope and attribution.
+
